@@ -1,0 +1,1163 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>知識測驗｜CyberSafe</title>
+
+<style>
+/* =========================
+   基本設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --dark: #142c32;
+    --main: #246b70;
+    --light: #eaf3f1;
+    --white: #ffffff;
+    --text: #24383b;
+    --muted: #819295;
+    --border: rgba(255,255,255,0.55);
+}
+
+body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    color: var(--text);
+    background:
+        radial-gradient(circle at 10% 10%, #dcebe6, transparent 40%),
+        radial-gradient(circle at 90% 80%, #d8e8e7, transparent 40%),
+        linear-gradient(135deg, #f4f7f5, #e6efed);
+    min-height: 100vh;
+    line-height: 1.8;
+}
+
+/* =========================
+   導覽列
+========================= */
+
+.navbar {
+    width: 100%;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(30, 48, 75, 0.75);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgb(247, 244, 244);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo span {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.logo small {
+    font-size: 13px;
+    letter-spacing: 3px;
+      color: var(--white);
+}
+
+
+
+/* 導覽選單 */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b5d9f5;
+}
+
+.nav-links .active {
+    color: #b5d9f5;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* =========================
+   頁面主視覺
+========================= */
+
+.page-banner {
+    padding: 85px 20px 65px;
+    text-align: center;
+}
+
+.banner-label {
+    color: var(--main);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.page-banner h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    color: var(--dark);
+    margin: 12px 0;
+    letter-spacing: 3px;
+}
+
+.page-banner p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================
+   測驗主區域
+========================= */
+
+.quiz-section {
+    width: min(850px, 90%);
+    margin: 0 auto 100px;
+}
+
+.quiz-card {
+    background: rgba(255,255,255,0.66);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 24px;
+    padding: 55px;
+    box-shadow: 0 18px 55px rgba(39,76,75,0.08);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+}
+
+.section-tag {
+    color: var(--main);
+    font-size: 11px;
+    letter-spacing: 3px;
+    font-weight: 700;
+}
+
+.quiz-card h2 {
+    color: var(--dark);
+    font-size: 25px;
+    margin: 12px 0;
+}
+
+.quiz-description {
+    color: var(--muted);
+    font-size: 14px;
+    margin-bottom: 30px;
+}
+
+/* =========================
+   開始畫面
+========================= */
+
+.quiz-setting {
+    margin: 25px 0;
+}
+
+.quiz-setting label {
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.quiz-setting select {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #d9e4e1;
+    border-radius: 10px;
+    background: rgba(255,255,255,.8);
+    color: var(--text);
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+}
+
+.quiz-button {
+    display: inline-block;
+    padding: 13px 28px;
+    border: none;
+    border-radius: 10px;
+    background: var(--main);
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.quiz-button:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   答題畫面
+========================= */
+
+.quiz-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.progress-track {
+    width: 100%;
+    height: 7px;
+    background: #e5eeeb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin-bottom: 30px;
+}
+
+.progress-bar {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #4e9290, #80b9a9);
+    border-radius: 20px;
+    transition: width .4s;
+}
+
+.question-category {
+    display: inline-block;
+    padding: 5px 14px;
+    background: #e7f1ee;
+    color: var(--main);
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 15px;
+}
+
+.question-title {
+    font-size: 21px;
+    line-height: 1.7;
+    margin-bottom: 25px;
+}
+
+.answer-list {
+    display: grid;
+    gap: 12px;
+}
+
+.answer-option {
+    width: 100%;
+    text-align: left;
+    padding: 15px 18px;
+    border: 1px solid #dce7e4;
+    border-radius: 12px;
+    background: rgba(255,255,255,.65);
+    color: var(--text);
+    font-size: 14px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.answer-option:hover:not(:disabled) {
+    border-color: var(--main);
+    background: #edf5f2;
+    transform: translateX(3px);
+}
+
+.answer-option.correct {
+    background: #e1f2e8;
+    border-color: #66a77d;
+    color: #286941;
+}
+
+.answer-option.wrong {
+    background: #fae9e7;
+    border-color: #d98d83;
+    color: #a34038;
+}
+
+.answer-option:disabled {
+    cursor: default;
+    opacity: 1;
+}
+
+.answer-feedback {
+    margin: 22px 0;
+    padding: 17px;
+    background: #edf4f1;
+    border-radius: 12px;
+    color: #45615d;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+.next-area {
+    margin-top: 20px;
+    text-align: right;
+}
+
+/* =========================
+   測驗結果
+========================= */
+
+.result-circle {
+    width: 160px;
+    height: 160px;
+    border: 8px solid #dcebe5;
+    border-top-color: #438985;
+    border-radius: 50%;
+    margin: 30px auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.result-circle strong {
+    font-size: 45px;
+    color: var(--main);
+    line-height: 1.2;
+}
+
+.result-circle small {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.result-message {
+    text-align: center;
+    color: var(--dark);
+    font-size: 22px;
+    margin-bottom: 5px;
+}
+
+.result-description {
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.result-detail {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 30px 0;
+}
+
+.result-detail div {
+    text-align: center;
+    padding: 18px 8px;
+    background: rgba(232,242,238,.8);
+    border-radius: 12px;
+}
+
+.result-detail strong {
+    display: block;
+    font-size: 27px;
+    color: var(--main);
+}
+
+.result-detail span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.review-title {
+    font-size: 19px;
+    margin: 30px 0 15px;
+}
+
+.review-item {
+    padding: 18px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid #e1eae6;
+    border-radius: 12px;
+    margin-bottom: 12px;
+    font-size: 13px;
+}
+
+.review-item h4 {
+    font-size: 14px;
+    margin-bottom: 10px;
+    color: var(--dark);
+}
+
+.review-item p {
+    margin: 4px 0;
+    color: #697c7c;
+}
+
+.review-item .correct-answer {
+    color: #39805c;
+    font-weight: 600;
+}
+
+/* =========================
+   頁尾
+========================= */
+
+.footer {
+    padding: 35px 7% 20px;
+    background: rgba(24,53,57,.95);
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    padding-bottom: 25px;
+    flex-wrap: wrap;
+}
+
+.footer h3 {
+    letter-spacing: 2px;
+    font-size: 22px;
+}
+
+.footer p {
+    color: #b8ccca;
+    font-size: 13px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #9bb0ae;
+}
+
+/* =========================
+   手機版
+========================= */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+
+        padding: 25px;
+        background: rgba(48, 71, 97, 0.96);
+        backdrop-filter: blur(15px);
+        z-index: 100;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     導覽列
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>CyberSafe</span>
+        <small>資訊安全知識網</small>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="開啟選單"
+        aria-expanded="false">☰</button>
+
+    <nav class="nav-links">
+        <a href="index.html">首頁</a>
+        <a href="knowledge.html">資安知識</a>
+        <a href="scam.html">網路詐騙</a>
+        <a href="privacy.html">個資保護</a>
+        <a href="ai-security.html">AI 資安</a>
+        <a href="quiz.html" class="active">知識測驗</a>
+    </nav>
+
+</header>
+
+<main>
+
+    <!-- 頁面主視覺 -->
+
+    <section class="page-banner">
+        <span class="banner-label">CYBERSECURITY QUIZ</span>
+        <h1>資安知識測驗</h1>
+        <p>測試你的資安知識，看看自己能答對幾題！</p>
+    </section>
+
+    <section class="quiz-section">
+
+        <div class="quiz-card">
+
+            <!-- 開始測驗 -->
+
+            <div id="quizStart">
+
+                <span class="section-tag">TEST YOUR KNOWLEDGE</span>
+
+                <h2>準備好接受挑戰了嗎？</h2>
+
+                <p class="quiz-description">
+                    從網路詐騙、個資保護到 AI 資安，
+                    透過測驗了解自己的資安知識程度。
+                </p>
+
+                <div class="quiz-setting">
+                    <label for="questionCount">選擇測驗題數</label>
+
+                    <select id="questionCount">
+                        <option value="5">5 題</option>
+                        <option value="10">10 題</option>
+                    </select>
+                </div>
+
+                <button class="quiz-button" id="startBtn" type="button">
+                    開始測驗 →
+                </button>
+
+            </div>
+
+            <!-- 答題畫面 -->
+
+            <div id="quizBox" hidden>
+
+                <div class="quiz-top">
+                    <span id="questionNumber">QUESTION 01</span>
+                    <span id="scoreText">目前答對 0 題</span>
+                </div>
+
+                <div class="progress-track">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+
+                <span class="question-category" id="questionCategory"></span>
+
+                <h2 class="question-title" id="questionTitle"></h2>
+
+                <div class="answer-list" id="answerList"></div>
+
+                <div class="answer-feedback" id="answerFeedback" hidden></div>
+
+                <div class="next-area">
+                    <button class="quiz-button" id="nextBtn"
+                        type="button" hidden>
+                        下一題 →
+                    </button>
+                </div>
+
+            </div>
+
+            <!-- 測驗結果 -->
+
+            <div id="quizResult" hidden>
+
+                <span class="section-tag">QUIZ COMPLETED</span>
+
+                <h2>測驗完成！</h2>
+
+                <div class="result-circle">
+                    <strong id="finalScore">0</strong>
+                    <small>分</small>
+                </div>
+
+                <h3 class="result-message" id="resultMessage"></h3>
+
+                <p class="result-description" id="resultDescription"></p>
+
+                <div class="result-detail">
+
+                    <div>
+                        <strong id="correctCount">0</strong>
+                        <span>答對題數</span>
+                    </div>
+
+                    <div>
+                        <strong id="wrongCount">0</strong>
+                        <span>答錯題數</span>
+                    </div>
+
+                    <div>
+                        <strong id="totalCount">0</strong>
+                        <span>總題數</span>
+                    </div>
+
+                </div>
+
+                <h3 class="review-title">錯題檢討</h3>
+
+                <div id="wrongReview"></div>
+
+                <button class="quiz-button" id="restartBtn" type="button">
+                    再測驗一次 ↻
+                </button>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+<!-- 頁尾 -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>CyberSafe</h3>
+            <p>資訊安全知識網</p>
+        </div>
+
+        <p>提升資安意識，守護你的數位生活。</p>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 CyberSafe 資訊安全知識網｜版權所有
+    </div>
+
+</footer>
+
+
+<script>
+
+// =========================
+// 手機版導覽選單
+// =========================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+
+// =========================
+// 資安知識題庫
+// =========================
+
+const questions = [
+
+    {
+        category: "資安知識",
+        question: "資訊安全的三大核心原則是什麼？",
+        options: [
+            "機密性、完整性、可用性",
+            "安全性、速度、便利性",
+            "隱私性、公開性、完整性",
+            "帳號、密碼、網路"
+        ],
+        answer: 0,
+        explanation: "資訊安全三大原則是機密性、完整性及可用性。"
+    },
+
+    {
+        category: "網路詐騙",
+        question: "收到陌生簡訊，要求點擊連結更新銀行資料，應該怎麼做？",
+        options: [
+            "立即點擊連結",
+            "輸入銀行帳號",
+            "不要點擊，透過官方管道確認",
+            "轉傳給朋友"
+        ],
+        answer: 2,
+        explanation: "陌生連結可能是釣魚網站，應透過官方管道確認。"
+    },
+
+    {
+        category: "個資保護",
+        question: "以下哪一項屬於個人資料？",
+        options: [
+            "天氣預報",
+            "身分證字號",
+            "公開新聞",
+            "數學公式"
+        ],
+        answer: 1,
+        explanation: "身分證字號可以識別個人身分，屬於個人資料。"
+    },
+
+    {
+        category: "密碼安全",
+        question: "以下哪一種密碼使用習慣比較安全？",
+        options: [
+            "所有網站使用相同密碼",
+            "使用自己的生日",
+            "使用簡單的123456",
+            "不同網站使用不同的高強度密碼"
+        ],
+        answer: 3,
+        explanation: "不同網站使用不同且不易猜測的密碼，可以降低帳號被連帶入侵的風險。"
+    },
+
+    {
+        category: "AI 資安",
+        question: "Deepfake（深偽技術）主要是利用什麼技術？",
+        options: [
+            "人工智慧合成或修改影像與聲音",
+            "電腦清理垃圾檔案",
+            "網路速度加快",
+            "資料庫備份"
+        ],
+        answer: 0,
+        explanation: "深偽技術利用 AI 合成或修改影像、聲音，可能被用於冒充他人。"
+    },
+
+    {
+        category: "個資保護",
+        question: "使用公共 Wi-Fi 時，哪一種行為比較安全？",
+        options: [
+            "隨意登入網路銀行",
+            "傳送身分證照片",
+            "避免進行敏感交易",
+            "將所有密碼記錄在公共電腦"
+        ],
+        answer: 2,
+        explanation: "公共 Wi-Fi 可能存在安全風險，應避免進行敏感交易。"
+    },
+
+    {
+        category: "網路詐騙",
+        question: "網路上有人保證投資穩賺不賠，應該怎麼做？",
+        options: [
+            "立即投入資金",
+            "邀請朋友一起投資",
+            "相信對方的獲利截圖",
+            "提高警覺並查證資訊"
+        ],
+        answer: 3,
+        explanation: "保證獲利是常見的投資詐騙警訊，應提高警覺並查證。"
+    },
+
+    {
+        category: "帳號安全",
+        question: "雙重驗證的主要目的為何？",
+        options: [
+            "增加帳號的安全防護",
+            "讓網路速度變快",
+            "減少手機耗電",
+            "自動刪除病毒"
+        ],
+        answer: 0,
+        explanation: "雙重驗證增加額外的身分確認程序，降低帳號被盜用的風險。"
+    },
+
+    {
+        category: "AI 資安",
+        question: "使用 AI 聊天工具時，以下哪個行為較安全？",
+        options: [
+            "輸入自己的銀行密碼",
+            "上傳公司機密文件",
+            "避免輸入敏感個人資料",
+            "分享他人的個人資料"
+        ],
+        answer: 2,
+        explanation: "使用 AI 工具時，應避免輸入密碼、機密或不必要的敏感資料。"
+    },
+
+    {
+        category: "網路安全",
+        question: "發現自己的帳號疑似遭到盜用，應該怎麼做？",
+        options: [
+            "繼續正常使用",
+            "立即更改密碼並檢查登入紀錄",
+            "把密碼告訴朋友",
+            "忽略通知"
+        ],
+        answer: 1,
+        explanation: "應立即更改密碼、登出其他裝置，並檢查帳號安全設定。"
+    }
+
+];
+
+
+// =========================
+// 取得 HTML 元素
+// =========================
+
+const quizStart = document.getElementById("quizStart");
+const quizBox = document.getElementById("quizBox");
+const quizResult = document.getElementById("quizResult");
+
+const startBtn = document.getElementById("startBtn");
+const nextBtn = document.getElementById("nextBtn");
+const restartBtn = document.getElementById("restartBtn");
+
+const questionCount = document.getElementById("questionCount");
+
+const questionNumber = document.getElementById("questionNumber");
+const scoreText = document.getElementById("scoreText");
+const progressBar = document.getElementById("progressBar");
+
+const questionCategory = document.getElementById("questionCategory");
+const questionTitle = document.getElementById("questionTitle");
+const answerList = document.getElementById("answerList");
+const answerFeedback = document.getElementById("answerFeedback");
+
+
+// =========================
+// 測驗變數
+// =========================
+
+let quizQuestions = [];
+let currentIndex = 0;
+let score = 0;
+let wrongAnswers = [];
+
+
+// =========================
+// 隨機排列題目
+// =========================
+
+function shuffleQuestions(array) {
+
+    const result = [...array];
+
+    for (let i = result.length - 1; i > 0; i--) {
+
+        const j = Math.floor(Math.random() * (i + 1));
+
+        [result[i], result[j]] = [result[j], result[i]];
+
+    }
+
+    return result;
+
+}
+
+
+// =========================
+// 開始測驗
+// =========================
+
+startBtn.addEventListener("click", function() {
+
+    const count = Number(questionCount.value);
+
+    if (!Number.isInteger(count) || count < 1 || count > questions.length) {
+        alert("請選擇正確的測驗題數！");
+        return;
+    }
+
+    quizQuestions = shuffleQuestions(questions).slice(0, count);
+
+    currentIndex = 0;
+    score = 0;
+    wrongAnswers = [];
+
+    quizStart.hidden = true;
+    quizResult.hidden = true;
+    quizBox.hidden = false;
+
+    showQuestion();
+
+    window.scrollTo({
+        top: document.querySelector(".quiz-section").offsetTop - 100,
+        behavior: "smooth"
+    });
+
+});
+
+
+// =========================
+// 顯示題目
+// =========================
+
+function showQuestion() {
+
+    const currentQuestion = quizQuestions[currentIndex];
+
+    questionNumber.textContent =
+        `QUESTION ${String(currentIndex + 1).padStart(2, "0")} / ${quizQuestions.length}`;
+
+    scoreText.textContent = `目前答對 ${score} 題`;
+
+    progressBar.style.width =
+        `${(currentIndex / quizQuestions.length) * 100}%`;
+
+    questionCategory.textContent = currentQuestion.category;
+
+    questionTitle.textContent = currentQuestion.question;
+
+    answerList.innerHTML = "";
+
+    answerFeedback.hidden = true;
+    nextBtn.hidden = true;
+
+    currentQuestion.options.forEach(function(option, index) {
+
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.className = "answer-option";
+
+        button.textContent =
+            `${String.fromCharCode(65 + index)}. ${option}`;
+
+        button.addEventListener("click", function() {
+
+            checkAnswer(index);
+
+        });
+
+        answerList.appendChild(button);
+
+    });
+
+}
+
+
+// =========================
+// 判斷答案
+// =========================
+
+function checkAnswer(selectedIndex) {
+
+    const currentQuestion = quizQuestions[currentIndex];
+
+    const buttons = answerList.querySelectorAll("button");
+
+    buttons.forEach(function(button) {
+        button.disabled = true;
+    });
+
+    const isCorrect = selectedIndex === currentQuestion.answer;
+
+    if (isCorrect) {
+
+        score++;
+
+        buttons[selectedIndex].classList.add("correct");
+
+        answerFeedback.textContent =
+            "✓ 答對了！" + currentQuestion.explanation;
+
+    } else {
+
+        buttons[selectedIndex].classList.add("wrong");
+
+        buttons[currentQuestion.answer].classList.add("correct");
+
+        answerFeedback.textContent =
+            "✕ 答錯了！正確答案是：" +
+            currentQuestion.options[currentQuestion.answer] +
+            "。" + currentQuestion.explanation;
+
+        wrongAnswers.push({
+            question: currentQuestion.question,
+            selected: currentQuestion.options[selectedIndex],
+            correct: currentQuestion.options[currentQuestion.answer],
+            explanation: currentQuestion.explanation
+        });
+
+    }
+
+    scoreText.textContent = `目前答對 ${score} 題`;
+
+    answerFeedback.hidden = false;
+
+    nextBtn.hidden = false;
+
+    nextBtn.textContent =
+        currentIndex === quizQuestions.length - 1
+        ? "查看測驗結果 →"
+        : "下一題 →";
+
+}
+
+
+// =========================
+// 下一題
+// =========================
+
+nextBtn.addEventListener("click", function() {
+
+    currentIndex++;
+
+    if (currentIndex < quizQuestions.length) {
+
+        showQuestion();
+
+    } else {
+
+        showResult();
+
+    }
+
+});
+
+
+// =========================
+// 顯示測驗結果
+// =========================
+
+function showResult() {
+
+    quizBox.hidden = true;
+    quizResult.hidden = false;
+
+    const total = quizQuestions.length;
+    const wrong = total - score;
+
+    const finalScore = Math.round((score / total) * 100);
+
+    document.getElementById("finalScore").textContent = finalScore;
+
+    document.getElementById("correctCount").textContent = score;
+
+    document.getElementById("wrongCount").textContent = wrong;
+
+    document.getElementById("totalCount").textContent = total;
+
+    document.getElementById("resultMessage").textContent =
+        finalScore === 100 ? "太厲害了！全部答對！" :
+        finalScore >= 80 ? "表現優秀！" :
+        finalScore >= 60 ? "不錯喔！繼續加油！" :
+        "別灰心，再多學習一些資安知識吧！";
+
+    document.getElementById("resultDescription").textContent =
+        `你總共答對 ${score} 題，答錯 ${wrong} 題。`;
+
+    const review = document.getElementById("wrongReview");
+
+    review.innerHTML = "";
+
+    if (wrongAnswers.length === 0) {
+
+        const message = document.createElement("p");
+
+        message.textContent = "太棒了！本次沒有答錯任何題目！";
+
+        review.appendChild(message);
+
+    } else {
+
+        wrongAnswers.forEach(function(item, index) {
+
+            const div = document.createElement("div");
+
+            div.className = "review-item";
+
+            const title = document.createElement("h4");
+            title.textContent = `${index + 1}. ${item.question}`;
+
+            const selected = document.createElement("p");
+            selected.textContent = `你的答案：${item.selected}`;
+
+            const correct = document.createElement("p");
+            correct.className = "correct-answer";
+            correct.textContent = `正確答案：${item.correct}`;
+
+            const explanation = document.createElement("p");
+            explanation.textContent = `解析：${item.explanation}`;
+
+            div.append(title, selected, correct, explanation);
+
+            review.appendChild(div);
+
+        });
+
+    }
+
+    window.scrollTo({
+        top: document.querySelector(".quiz-section").offsetTop - 100,
+        behavior: "smooth"
+    });
+
+}
+
+
+// =========================
+// 重新測驗
+// =========================
+
+restartBtn.addEventListener("click", function() {
+
+    quizQuestions = [];
+    currentIndex = 0;
+    score = 0;
+    wrongAnswers = [];
+
+    quizResult.hidden = true;
+    quizBox.hidden = true;
+    quizStart.hidden = false;
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+
+});
+
+console.log("CyberSafe 測驗系統載入成功！");
+
+</script>
+
+</body>
+</html>
+ 

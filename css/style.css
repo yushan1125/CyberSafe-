@@ -1,0 +1,1153 @@
+
+/* 基本設定 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Noto Sans TC", sans-serif;
+    background: #e8edf4;
+    color: #ffffff;
+}
+
+
+/* 導覽列 */
+.navbar {
+    width: 100%;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(30, 48, 75, 0.75);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgb(247, 244, 244);
+  
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+
+
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo span {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo small {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+
+/* 導覽選單 */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b5d9f5;
+}
+
+.nav-links .active {
+    color: #b5d9f5;
+}
+
+
+/* 首頁主視覺 */
+.hero {
+    min-height: 600px;
+    display: flex;
+    align-items: center;
+    padding: 0 10%;
+
+    background:
+        linear-gradient(
+            90deg,
+            rgba(20, 38, 65, 0.85),
+            rgba(20, 38, 65, 0.25)
+        ),
+        url("../images/111.png");
+
+    background-size: cover;
+    background-position: center;
+}
+
+
+/* 主視覺文字 */
+.hero-content {
+    max-width: 650px;
+}
+
+.subtitle {
+    font-size: 13px;
+    letter-spacing: 4px;
+    color: #c2d8ed;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: 52px;
+    line-height: 1.5;
+    margin-bottom: 20px;
+}
+
+.description {
+    font-size: 18px;
+    color: #e0e8f1;
+    margin-bottom: 35px;
+}
+
+
+/* 按鈕 */
+.hero-button {
+    display: inline-block;
+    padding: 13px 35px;
+
+    color: white;
+    text-decoration: none;
+
+    border: 1px solid rgba(255,255,255,0.7);
+    border-radius: 30px;
+
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(10px);
+
+    transition: 0.3s;
+}
+
+.hero-button:hover {
+    background: rgba(255,255,255,0.25);
+}
+
+
+/* 六大主題區域 */
+.topics {
+    padding: 80px 8%;
+    background: #e8edf4;
+    color: #263b55;
+}
+
+
+/* 區域標題 */
+.section-title {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.section-title p {
+    font-size: 12px;
+    letter-spacing: 4px;
+    color: #718ba8;
+    margin-bottom: 12px;
+}
+
+.section-title h2 {
+    font-size: 32px;
+    margin-bottom: 12px;
+}
+
+.section-title span {
+    color: #718096;
+    font-size: 15px;
+}
+
+
+/* 卡片排列 */
+.topic-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+
+/* 玻璃卡片 */
+.topic-card {
+    padding: 30px;
+    min-height: 220px;
+
+    text-decoration: none;
+    color: #344b65;
+
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+
+    box-shadow: 0 8px 25px rgba(60, 80, 110, 0.08);
+
+    transition: 0.3s;
+}
+
+
+/* 滑鼠移入效果 */
+.topic-card:hover {
+    transform: translateY(-6px);
+    background: rgba(255, 255, 255, 0.75);
+    box-shadow: 0 12px 30px rgba(60, 80, 110, 0.15);
+}
+
+
+/* 卡片圖示 */
+.topic-icon {
+    font-size: 30px;
+    color: #6489b0;
+    margin-bottom: 18px;
+}
+
+
+/* 卡片標題 */
+.topic-card h3 {
+    font-size: 21px;
+    margin-bottom: 12px;
+}
+
+
+/* 卡片說明 */
+.topic-card p {
+    font-size: 14px;
+    line-height: 1.8;
+    color: #718096;
+}
+
+
+/* 更多按鈕 */
+.card-more {
+    display: inline-block;
+    margin-top: 18px;
+    font-size: 13px;
+    color: #6384a7;
+}
+
+/* 平板 */
+@media (max-width: 900px) {
+
+    .topic-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h1 {
+        font-size: 40px;
+    }
+
+    .nav-links {
+        gap: 15px;
+    }
+}
+
+
+/* 手機 */
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        padding: 20px;
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 15px;
+    }
+
+    .nav-links a {
+        font-size: 13px;
+    }
+
+    .hero {
+        min-height: 450px;
+        padding: 40px 25px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .description {
+        font-size: 15px;
+    }
+
+    .topics {
+        padding: 55px 20px;
+    }
+
+    .topic-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* 最新消息與每日小知識 */
+.information {
+    padding: 30px 8% 80px;
+
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 25px;
+
+    background: #e8edf4;
+    color: #344b65;
+}
+
+
+/* 資訊區塊 */
+.info-box {
+    padding: 30px;
+
+    background: rgba(255, 255, 255, 0.48);
+    backdrop-filter: blur(15px);
+
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 20px;
+
+    box-shadow: 0 8px 25px rgba(60, 80, 110, 0.08);
+}
+
+
+/* 區塊標題 */
+.info-title {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+
+    border-bottom: 1px solid rgba(100, 130, 160, 0.2);
+}
+
+.info-title h2 {
+    font-size: 21px;
+}
+
+.info-title a {
+    color: #718ba8;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* 新聞內容 */
+.news-item {
+    padding: 12px 0;
+    border-bottom: 1px solid rgba(100, 130, 160, 0.15);
+}
+
+.news-date {
+    color: #8b9db0;
+    font-size: 12px;
+    margin-bottom: 8px;
+}
+
+.news-item h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.news-item p {
+    font-size: 14px;
+    color: #718096;
+    line-height: 1.8;
+}
+
+.news-item a {
+    display: inline-block;
+    margin-top: 10px;
+    color: #6489b0;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+
+/* 每日小知識 */
+.daily-tip {
+    background: rgba(255, 255, 255, 0.58);
+}
+
+.tip-label {
+    color: #8b9db0;
+    font-size: 11px;
+    letter-spacing: 3px;
+}
+
+.tip-content h3 {
+    font-size: 23px;
+    margin: 18px 0 12px;
+}
+
+.tip-content p {
+    font-size: 15px;
+    line-height: 2;
+    color: #718096;
+}
+
+.tip-note {
+    margin-top: 25px;
+    padding: 15px;
+
+    background: rgba(120, 155, 190, 0.12);
+    border-radius: 12px;
+
+    font-size: 13px;
+    line-height: 1.8;
+    color: #58718c;
+}
+
+
+/* 平板 */
+@media (max-width: 900px) {
+    .information {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* 手機 */
+@media (max-width: 600px) {
+    .information {
+        padding: 20px;
+    }
+
+    .info-box {
+        padding: 22px;
+    }
+
+    .info-title h2 {
+        font-size: 18px;
+    }
+
+    .tip-content h3 {
+        font-size: 20px;
+    }
+}
+
+/* 網站頁尾 */
+.footer {
+    padding: 40px 8% 20px;
+
+    background: #304761;
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    padding-bottom: 25px;
+}
+
+.footer-content h3 {
+    font-size: 22px;
+    margin-bottom: 8px;
+}
+
+.footer-content p {
+    font-size: 14px;
+    color: #d4dfeb;
+}
+
+.copyright {
+    padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.2);
+
+    text-align: center;
+    font-size: 12px;
+    color: #c4d0dc;
+}
+
+
+/* 手機版頁尾 */
+@media (max-width: 600px) {
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+}
+
+/* 漢堡選單按鈕 */
+.menu-toggle {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+/* 手機版選單 */
+@media (max-width: 600px) {
+
+    .navbar {
+        position: relative;
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 22px;
+
+        padding: 25px;
+        background: rgba(48, 71, 97, 0.96);
+        backdrop-filter: blur(15px);
+        z-index: 100;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+}
+
+/* 網路詐騙內容 */
+
+.scam-content {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.section-heading {
+    max-width: 650px;
+    margin-bottom: 40px;
+}
+
+.section-tag {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8b9b91;
+    font-weight: 600;
+}
+
+.section-heading h2 {
+    font-size: 32px;
+    color: #26382f;
+    margin: 15px 0;
+}
+
+.section-heading p {
+    color: #777;
+    line-height: 1.9;
+}
+
+.scam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.scam-card {
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.scam-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06);
+}
+
+.scam-number {
+    font-size: 13px;
+    color: #8b9b91;
+    letter-spacing: 2px;
+}
+
+.scam-card h3 {
+    color: #26382f;
+    margin: 20px 0 12px;
+}
+
+.scam-card p {
+    color: #777;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 手機版 */
+
+@media (max-width: 768px) {
+    .scam-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 26px;
+    }
+
+    .scam-content {
+        margin: 50px auto;
+    }
+}
+
+/* 常見詐騙手法 */
+
+.scam-details {
+    margin-top: 100px;
+}
+
+.detail-heading {
+    margin-bottom: 35px;
+}
+
+.detail-heading > span {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #8b9b91;
+}
+
+.detail-heading h2 {
+    font-size: 30px;
+    color: #26382f;
+    margin: 12px 0;
+}
+
+.detail-heading p {
+    color: #888;
+    line-height: 1.8;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.detail-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 25px;
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.detail-item:hover {
+    transform: translateX(5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+}
+
+.detail-icon {
+    min-width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #edf2ed;
+    border-radius: 15px;
+    font-size: 24px;
+}
+
+.detail-text h3 {
+    color: #304439;
+    margin: 3px 0 12px;
+}
+
+.detail-text p {
+    color: #777;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.detail-text span {
+    display: inline-block;
+    margin-top: 12px;
+    color: #829487;
+    font-size: 13px;
+}
+
+@media (max-width: 600px) {
+    .detail-item {
+        padding: 22px;
+        gap: 15px;
+    }
+
+    .detail-icon {
+        min-width: 45px;
+        height: 45px;
+        font-size: 20px;
+    }
+
+    .detail-heading h2 {
+        font-size: 25px;
+    }
+}
+
+/* =========================
+   資安知識頁面
+========================= */
+
+.page-banner {
+    min-height: 300px;
+    display: flex;
+    align-items: center;
+    padding: 60px 10%;
+    background: linear-gradient(
+        135deg,
+        #edf2ed,
+        #e3eae4,
+        #f4f5f0
+    );
+}
+
+.banner-label {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #829487;
+}
+
+.page-banner h1 {
+    font-size: 42px;
+    color: #293b31;
+    margin: 20px 0;
+}
+
+.page-banner p {
+    color: #718076;
+    line-height: 1.8;
+}
+
+.knowledge-section {
+    max-width: 1100px;
+    margin: 80px auto;
+    padding: 0 25px;
+}
+
+.knowledge-intro {
+    max-width: 750px;
+}
+
+.knowledge-intro h2,
+.section-heading h2 {
+    font-size: 30px;
+    color: #293b31;
+    margin: 15px 0;
+}
+
+.knowledge-intro p,
+.section-heading p {
+    color: #7d887f;
+    line-height: 2;
+    font-size: 15px;
+}
+
+.section-tag {
+    color: #8b9b91;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+.section-heading {
+    margin-bottom: 35px;
+}
+
+/* CIA 三大原則 */
+
+.cia-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+}
+
+.cia-card {
+    padding: 32px;
+    border-radius: 20px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.9);
+    transition: 0.3s;
+}
+
+.cia-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+
+.cia-icon {
+    color: #91a397;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.cia-card h3 {
+    color: #34483b;
+    font-size: 23px;
+    margin: 22px 0 5px;
+}
+
+.cia-card > span {
+    color: #9aa79d;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.cia-card p {
+    color: #7d887f;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-top: 20px;
+}
+
+/* 日常資安習慣 */
+
+.habit-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.habit-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 30px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.8);
+    
+}
+
+.habit-item > span {
+    color: #91a397;
+    font-size: 18px;
+}
+
+.habit-item h3 {
+    color: #34483b;
+    margin-bottom: 8px;
+}
+
+.habit-item p {
+    color: #879188;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 手機響應式 */
+
+@media (max-width: 768px) {
+
+    .page-banner {
+        min-height: 250px;
+        padding: 45px 25px;
+    }
+
+    .page-banner h1 {
+        font-size: 32px;
+    }
+
+    .cia-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .knowledge-section {
+        margin: 55px auto;
+    }
+
+    .habit-item {
+        padding: 20px;
+        gap: 15px;
+    }
+
+}
+
+/* =========================
+   個資保護頁面
+========================= */
+
+.privacy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.privacy-card {
+    padding: 30px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.privacy-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+
+.privacy-icon {
+    color: #91a397;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.privacy-card h3 {
+    color: #34483b;
+    margin: 20px 0 12px;
+}
+
+.privacy-card p {
+    color: #7d887f;
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+/* 個資外洩風險 */
+
+.risk-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.risk-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 30px;
+    border-radius: 16px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.85);
+}
+
+.risk-item > span {
+    color: #91a397;
+    font-size: 18px;
+}
+
+.risk-item h3 {
+    color: #34483b;
+    margin-bottom: 8px;
+}
+
+.risk-item p {
+    color: #879188;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 個資保護方式 */
+
+.privacy-tips {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.privacy-tip {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 22px;
+    border-radius: 15px;
+    background: rgba(255,255,255,0.65);
+}
+
+.privacy-tip span {
+    color: #829b89;
+    font-size: 20px;
+}
+
+.privacy-tip p {
+    color: #65746a;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 手機版 */
+
+@media (max-width: 768px) {
+
+    .privacy-grid,
+    .privacy-tips {
+        grid-template-columns: 1fr;
+    }
+
+    .risk-item {
+        padding: 20px;
+        gap: 15px;
+    }
+
+}
+
+/* =========================
+   AI 資安頁面
+========================= */
+
+.ai-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.ai-card {
+    position: relative;
+    padding: 35px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 20px;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.ai-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.05);
+}
+
+.ai-number {
+    color: #91a397;
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.ai-card h3 {
+    color: #34483b;
+    margin: 22px 0 12px;
+    font-size: 20px;
+}
+
+.ai-card p {
+    color: #7d887f;
+    font-size: 14px;
+    line-height: 1.9;
+    margin-bottom: 25px;
+}
+
+.ai-card > span {
+    color: #9aa99d;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* AI 辨識清單 */
+
+.ai-check-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.ai-check-item {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+    padding: 25px 30px;
+    background: rgba(255,255,255,0.65);
+    border: 1px solid rgba(255,255,255,0.85);
+    border-radius: 16px;
+}
+
+.ai-check-item > span {
+    color: #91a397;
+    font-size: 18px;
+}
+
+.ai-check-item h3 {
+    color: #34483b;
+    margin-bottom: 8px;
+}
+
+.ai-check-item p {
+    color: #879188;
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+/* 安全使用 AI 提醒 */
+
+.ai-reminder {
+    padding: 45px;
+    border-radius: 22px;
+    background: linear-gradient(
+        135deg,
+        #eaf0ea,
+        #f3f4ef
+    );
+}
+
+.ai-reminder h2 {
+    color: #34483b;
+    font-size: 28px;
+    margin: 20px 0;
+}
+
+.ai-reminder > p {
+    color: #78857b;
+    font-size: 15px;
+    line-height: 2;
+    max-width: 700px;
+}
+
+.ai-reminder-bottom {
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(130,150,135,0.2);
+    color: #718878;
+    font-size: 14px;
+}
+
+/* 手機響應式 */
+
+@media (max-width: 768px) {
+
+    .ai-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .ai-card {
+        padding: 25px;
+    }
+
+    .ai-check-item {
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .ai-reminder {
+        padding: 28px;
+    }
+
+    .ai-reminder h2 {
+        font-size: 24px;
+    }
+
+}
+

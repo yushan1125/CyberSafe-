@@ -1,0 +1,1138 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>最新資訊｜CyberSafe</title>
+
+<style>
+
+/* =========================
+   基本設定
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+:root {
+    --dark: #142c32;
+    --main: #246b70;
+    --light: #eaf3f1;
+    --white: #ffffff;
+    --text: #24383b;
+    --muted: #819295;
+    --border: rgba(255,255,255,0.55);
+}
+body {
+    font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.8;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* =========================
+   導覽列
+========================= */
+
+.navbar {
+    width: 100%;
+    height: 85px;
+    padding: 0 6%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    background: rgba(30, 48, 75, 0.75);
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid rgb(247, 244, 244);
+  
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+}
+
+
+
+/* Logo */
+.logo {
+    display: flex;
+    flex-direction: column;
+}
+
+.logo span {
+    font-size: 26px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    color: var(--white);
+}
+
+.logo small {
+    font-size: 13px;
+    letter-spacing: 3px;
+      color: var(--white);
+}
+
+
+
+/* 導覽選單 */
+.nav-links {
+    display: flex;
+    gap: 35px;
+}
+
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-size: 16px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #b5d9f5;
+}
+
+.nav-links .active {
+    color: #b5d9f5;
+}
+
+.menu-toggle {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 25px;
+    color: var(--dark);
+    cursor: pointer;
+}
+
+/* =========================
+   頁面主視覺
+========================= */
+
+.page-banner {
+    padding: 85px 20px 65px;
+    text-align: center;
+}
+
+.banner-label {
+    color: var(--main);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.page-banner h1 {
+    font-size: clamp(30px, 5vw, 44px);
+    color: var(--dark);
+    margin: 12px 0;
+    letter-spacing: 3px;
+}
+
+.page-banner p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================
+   主視覺
+========================= */
+
+.banner {
+    padding: 100px 20px 85px;
+    text-align: center;
+    background:
+        radial-gradient(circle at 15% 30%, #E0EBE5, transparent 40%),
+        radial-gradient(circle at 85% 70%, #D9E6DF, transparent 40%);
+}
+
+.banner-tag {
+    font-size: 11px;
+    letter-spacing: 5px;
+    font-weight: 700;
+    color: var(--main);
+}
+
+.banner h1 {
+    font-size: clamp(32px, 5vw, 48px);
+    color: var(--dark);
+    letter-spacing: 4px;
+    margin: 15px 0;
+}
+
+.banner p {
+    color: var(--muted);
+    font-size: 15px;
+}
+
+/* =========================
+   新聞主區域
+========================= */
+
+.news-section {
+    max-width: 1150px;
+    width: 88%;
+    margin: 75px auto 100px;
+}
+
+.section-heading {
+    margin-bottom: 30px;
+}
+
+.section-heading span {
+    color: var(--main);
+    font-size: 11px;
+    letter-spacing: 4px;
+    font-weight: 700;
+}
+
+.section-heading h2 {
+    color: var(--dark);
+    font-size: 27px;
+    margin-top: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+/* =========================
+   焦點新聞
+========================= */
+
+.featured-news {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    overflow: hidden;
+    border-radius: 22px;
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    box-shadow: 0 15px 45px rgba(25,59,59,.07);
+    margin-bottom: 75px;
+}
+
+.featured-visual {
+    min-height: 340px;
+    background:
+        radial-gradient(circle at 70% 25%, rgba(169,195,184,.65), transparent 35%),
+        linear-gradient(135deg, #193B3B, #527D78);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.featured-visual::before {
+    content: "";
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+}
+
+.featured-visual::after {
+    content: "";
+    position: absolute;
+    width: 190px;
+    height: 190px;
+    border: 1px solid rgba(255,255,255,.18);
+    border-radius: 50%;
+}
+
+.visual-content {
+    text-align: center;
+    color: white;
+    z-index: 1;
+}
+
+.visual-icon {
+    font-size: 65px;
+    margin-bottom: 10px;
+}
+
+.visual-content h3 {
+    font-size: 23px;
+    letter-spacing: 3px;
+}
+
+.visual-content p {
+    font-size: 12px;
+    color: #DCE8E2;
+    letter-spacing: 2px;
+}
+
+.featured-content {
+    padding: 45px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.news-label {
+    display: inline-block;
+    width: fit-content;
+    padding: 5px 13px;
+    border-radius: 30px;
+    background: #E4EEE8;
+    color: var(--main);
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.news-date {
+    color: var(--muted);
+    font-size: 12px;
+    margin: 14px 0;
+}
+
+.featured-content h2 {
+    color: var(--dark);
+    font-size: 25px;
+    line-height: 1.6;
+    margin-bottom: 13px;
+}
+
+.featured-content p {
+    color: #71827D;
+    font-size: 14px;
+    margin-bottom: 22px;
+}
+
+.read-more {
+    width: fit-content;
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 8px;
+    background: var(--main);
+    color: white;
+    font-size: 13px;
+    transition: .3s;
+}
+
+.read-more:hover {
+    background: var(--dark);
+    transform: translateY(-2px);
+}
+
+/* =========================
+   新聞分類
+========================= */
+
+.category-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 25px 0 35px;
+}
+
+.category-btn {
+    padding: 9px 20px;
+    border-radius: 30px;
+    border: 1px solid #D6E2DC;
+    background: rgba(255,255,255,.6);
+    color: var(--text);
+    font-size: 13px;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background: var(--main);
+    color: white;
+    border-color: var(--main);
+}
+
+/* =========================
+   新聞卡片
+========================= */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 23px;
+}
+
+.news-card {
+    background: rgba(255,255,255,.75);
+    border: 1px solid white;
+    border-radius: 17px;
+    overflow: hidden;
+    transition: .3s;
+    display: flex;
+    flex-direction: column;
+}
+
+.news-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(25,59,59,.09);
+}
+
+.news-cover {
+    height: 170px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.news-cover span {
+    font-size: 55px;
+    position: relative;
+    z-index: 1;
+}
+
+.cover-ai {
+    background: linear-gradient(135deg, #DCE8E2, #A9C3B8);
+}
+
+.cover-privacy {
+    background: linear-gradient(135deg, #E3E9E5, #C5D7CF);
+}
+
+.cover-scam {
+    background: linear-gradient(135deg, #DDE8E7, #9CBAB3);
+}
+
+.cover-security {
+    background: linear-gradient(135deg, #D7E4DE, #8EAAA0);
+}
+
+.news-card-content {
+    padding: 23px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.news-card-content h3 {
+    color: var(--dark);
+    font-size: 17px;
+    line-height: 1.6;
+    margin: 12px 0;
+}
+
+.news-card-content p {
+    color: #71827D;
+    font-size: 13px;
+    line-height: 1.9;
+    margin-bottom: 20px;
+}
+
+.card-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: auto;
+}
+
+.card-footer time {
+    font-size: 11px;
+    color: var(--muted);
+}
+
+.card-footer a {
+    color: var(--main);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.card-footer a:hover {
+    color: var(--dark);
+}
+
+/* =========================
+   防詐提醒
+========================= */
+
+.security-reminder {
+    margin-top: 80px;
+    padding: 35px;
+    border-radius: 18px;
+    background: rgba(220,232,226,.65);
+    border: 1px solid rgba(169,195,184,.4);
+}
+
+.security-reminder h3 {
+    color: var(--dark);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.security-reminder p {
+    color: #60736D;
+    font-size: 14px;
+}
+
+.reminder-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--main);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+/* =========================
+   頁尾
+========================= */
+
+.footer {
+    padding: 40px 7% 20px;
+    background: #193B3B;
+    color: white;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+    padding-bottom: 25px;
+}
+
+.footer h3 {
+    font-size: 23px;
+    letter-spacing: 2px;
+}
+
+.footer p {
+    color: #B8CCC5;
+    font-size: 13px;
+}
+
+.copyright {
+    border-top: 1px solid rgba(255,255,255,.15);
+    padding-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: #A9C3B8;
+}
+
+/* =========================
+   手機版
+========================= */
+
+@media(max-width: 900px) {
+
+    .news-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .featured-content {
+        padding: 30px;
+    }
+
+}
+
+@media(max-width: 768px) {
+
+    .navbar {
+        padding: 15px 6%;
+        flex-wrap: wrap;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        padding: 10px 0;
+    }
+
+    .nav-links.show {
+        display: flex;
+    }
+
+    .nav-links a {
+        width: 100%;
+        padding: 12px 0;
+        border-bottom: 1px solid rgba(0,0,0,.05);
+    }
+
+    .banner {
+        padding: 65px 20px;
+    }
+
+    .news-section {
+        width: 90%;
+        margin-top: 50px;
+    }
+
+    .featured-news {
+        grid-template-columns: 1fr;
+    }
+
+    .featured-visual {
+        min-height: 220px;
+    }
+
+    .featured-content {
+        padding: 28px 23px;
+    }
+
+    .featured-content h2 {
+        font-size: 21px;
+    }
+
+    .news-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .news-cover {
+        height: 190px;
+    }
+
+    .security-reminder {
+        padding: 25px;
+    }
+
+    .footer-content {
+        flex-direction: column;
+    }
+
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =========================
+     導覽列
+========================= -->
+
+<header class="navbar">
+
+    <div class="logo">
+        <span>CyberSafe</span>
+        <small>資訊安全知識網</small>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="開啟選單"
+        aria-expanded="false">
+        ☰
+    </button>
+
+    <nav class="nav-links">
+
+        <a href="index.html">首頁</a>
+        <a href="knowledge.html">資安知識</a>
+        <a href="scam.html">網路詐騙</a>
+        <a href="privacy.html">個資保護</a>
+        <a href="ai-security.html">AI 資安</a>
+        <a href="quiz.html">知識測驗</a>
+
+
+    </nav>
+
+</header>
+
+
+<!-- =========================
+     頁面主視覺
+========================= -->
+
+<section class="banner">
+
+    <span class="banner-tag">CYBERSECURITY NEWS</span>
+
+    <h1>最新資安資訊</h1>
+
+    <p>
+        掌握最新網路安全趨勢，了解數位世界正在發生的事。
+    </p>
+
+</section>
+
+
+<main class="news-section">
+
+    <!-- 焦點新聞 -->
+
+    <div class="section-heading">
+
+        <span>FEATURED NEWS</span>
+
+        <h2>焦點新聞</h2>
+
+        <p>近期值得關注的資安事件與新聞。</p>
+
+    </div>
+
+
+    <article class="featured-news">
+
+        <div class="featured-visual">
+
+            <div class="visual-content">
+
+                <div class="visual-icon">🛡️</div>
+
+                <h3>CYBER SECURITY</h3>
+
+                <p>PROTECT YOUR DIGITAL WORLD</p>
+
+            </div>
+
+        </div>
+
+        <div class="featured-content">
+
+            <span class="news-label">焦點新聞</span>
+
+            <time class="news-date" datetime="2026-12-18">
+                2026.12.18 ｜ 公視新聞
+            </time>
+
+            <h2>
+                金融業聚焦 AI 技術，強化反詐騙與資安防護
+            </h2>
+
+            <p>
+                面對帳戶盜轉及個資外洩事件，
+                金融業開始運用 AI 技術加強防詐，
+                並透過雙重驗證及系統漏洞修補，
+                提升金融服務的安全性。
+            </p>
+
+            <a class="read-more"
+               href="https://www.youtube.com/watch?v=QxF_9ukVJk8"
+               target="_blank"
+               rel="noopener noreferrer">
+                閱讀相關報導 →
+            </a>
+
+        </div>
+
+    </article>
+
+
+    <!-- 新聞列表 -->
+
+    <div class="section-heading">
+
+        <span>LATEST NEWS</span>
+
+        <h2>最新新聞</h2>
+
+        <p>依照不同資安主題，了解近期重要資訊。</p>
+
+    </div>
+
+
+    <!-- 新聞分類 -->
+
+    <div class="category-list">
+
+        <button class="category-btn active" data-category="all">
+            全部新聞
+        </button>
+
+        <button class="category-btn" data-category="ai">
+            AI 資安
+        </button>
+
+        <button class="category-btn" data-category="privacy">
+            個資外洩
+        </button>
+
+        <button class="category-btn" data-category="scam">
+            網路詐騙
+        </button>
+
+        <button class="category-btn" data-category="security">
+            網路安全
+        </button>
+
+    </div>
+
+
+    <div class="news-grid" id="newsGrid">
+
+
+        <!-- 新聞 1 -->
+
+        <article class="news-card" data-category="privacy">
+
+            <div class="news-cover cover-privacy">
+                <span>🔐</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">個資外洩</span>
+
+                <h3>
+                    中華電信約 4.6 萬筆抽獎個資疑遭駭客存取
+                </h3>
+
+                <p>
+                    中華電信發現系統遭外部駭客利用 AI 工具攻擊，
+                    部分活動抽獎資料疑似遭未經授權存取，
+                    提醒民眾留意個資安全。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-12-01">2026.12.01</time>
+
+                    <a href="https://news.pts.org.tw/article/838091"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 新聞 2 -->
+
+        <article class="news-card" data-category="ai">
+
+            <div class="news-cover cover-ai">
+                <span>🤖</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">AI 資安</span>
+
+                <h3>
+                    AI 協助駭客發動網路攻擊，資安威脅升高
+                </h3>
+
+                <p>
+                    資安署指出，AI 自動化工具可能被用於
+                    大規模網路攻擊，企業應及時修補漏洞，
+                    並強化系統權限管理。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-11-11">2026.11.11</time>
+
+                    <a href="https://moda.gov.tw/ACS/press/news/press/21422"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 新聞 3 -->
+
+        <article class="news-card" data-category="privacy">
+
+            <div class="news-cover cover-privacy">
+                <span>🗂️</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">個資外洩</span>
+
+                <h3>
+                    AI 生成程式協助竊取個資，警方破獲網路犯罪案件
+                </h3>
+
+                <p>
+                    犯嫌利用 AI 生成程式建置自動化攻擊系統，
+                    非法取得民眾個資並轉售，
+                    顯示個資保護的重要性。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-11-06">2026.11.06</time>
+
+                    <a href="https://news.pts.org.tw/article/834582"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 新聞 4 -->
+
+        <article class="news-card" data-category="security">
+
+            <div class="news-cover cover-security">
+                <span>🛡️</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">網路安全</span>
+
+                <h3>
+                    資安署提醒企業：補漏洞、快通知、個資最小化
+                </h3>
+
+                <p>
+                    面對 AI 網路攻擊威脅，
+                    企業應加強系統漏洞修補，
+                    並在個資外洩時及時通知使用者。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-11-11">2026.11.11</time>
+
+                    <a href="https://moda.gov.tw/ACS/press/news/press/21422"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 新聞 5 -->
+
+        <article class="news-card" data-category="scam">
+
+            <div class="news-cover cover-scam">
+                <span>📱</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">網路詐騙</span>
+
+                <h3>
+                    個資外洩後，民眾應慎防精準詐騙
+                </h3>
+
+                <p>
+                    詐騙集團可能利用外洩的姓名、
+                    訂單及聯絡資訊進行冒名聯繫，
+                    民眾應透過官方管道確認訊息。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-11-11">2026.11.11</time>
+
+                    <a href="https://moda.gov.tw/ACS/press/news/press/21422"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+
+        <!-- 新聞 6 -->
+
+        <article class="news-card" data-category="ai">
+
+            <div class="news-cover cover-ai">
+                <span>💻</span>
+            </div>
+
+            <div class="news-card-content">
+
+                <span class="news-label">AI 資安</span>
+
+                <h3>
+                    AI 網攻威脅擴大，台灣企業面臨個資保護挑戰
+                </h3>
+
+                <p>
+                    數發部指出，AI 網路攻擊已成為國際趨勢，
+                    企業需要提升資安防護能力，
+                    避免敏感資料遭到未授權存取。
+                </p>
+
+                <div class="card-footer">
+
+                    <time datetime="2026-11-12">2026.11.12</time>
+
+                    <a href="https://www.cna.com.tw/news/aipl/202611120178.aspx"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        閱讀全文 →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </article>
+
+    </div>
+
+
+    <!-- 防詐提醒 -->
+
+    <section class="security-reminder">
+
+        <h3>🔔 資安小提醒</h3>
+
+        <p>
+            網路新聞及資安事件每天都在更新。
+            不要隨意點擊陌生連結，也不要輕易提供個人資料。
+            遇到可疑訊息時，記得先查證再行動。
+        </p>
+
+        <a class="reminder-link"
+           href="https://165.npa.gov.tw/"
+           target="_blank"
+           rel="noopener noreferrer">
+            前往 165 全民防騙網 →
+        </a>
+
+    </section>
+
+</main>
+
+
+<!-- =========================
+     頁尾
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-content">
+
+        <div>
+            <h3>CyberSafe</h3>
+            <p>資訊安全知識網</p>
+        </div>
+
+        <p>提升資安意識，守護你的數位生活。</p>
+
+    </div>
+
+    <div class="copyright">
+        © 2026 CyberSafe 資訊安全知識網｜版權所有
+    </div>
+
+</footer>
+
+
+<script>
+
+// =========================
+// 手機版導覽選單
+// =========================
+
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.querySelector(".nav-links");
+
+menuToggle.addEventListener("click", function() {
+
+    navLinks.classList.toggle("show");
+
+    const isOpen = navLinks.classList.contains("show");
+
+    menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    menuToggle.setAttribute("aria-expanded", isOpen);
+
+});
+
+
+// =========================
+// 新聞分類篩選
+// =========================
+
+const categoryButtons = document.querySelectorAll(".category-btn");
+
+const newsCards = document.querySelectorAll(".news-card");
+
+categoryButtons.forEach(function(button) {
+
+    button.addEventListener("click", function() {
+
+        // 移除其他按鈕的 active
+        categoryButtons.forEach(function(item) {
+            item.classList.remove("active");
+        });
+
+        // 設定目前選取的分類
+        button.classList.add("active");
+
+        const category = button.dataset.category;
+
+        // 篩選新聞
+        newsCards.forEach(function(card) {
+
+            if (
+                category === "all" ||
+                card.dataset.category === category
+            ) {
+
+                card.style.display = "flex";
+
+            } else {
+
+                card.style.display = "none";
+
+            }
+
+        });
+
+    });
+
+});
+
+console.log("CyberSafe 最新資訊頁面載入成功！");
+
+</script>
+
+</body>
+</html>
